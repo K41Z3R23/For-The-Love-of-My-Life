@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Dearest Treasure and Love of my Life</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e8f4fc;
+            background-image: radial-gradient(#b8d4e8 20%, transparent 20%),
+                              radial-gradient(#b8d4e8 20%, transparent 20%);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            cursor: pointer;
+        }
+
+        /* Side GIFs */
+        .side-gif {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(100, 149, 237, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .side-gif:hover {
+            transform: scale(1.05);
+        }
+
+        .gif-left {
+            margin-right: 20px;
+        }
+
+        .gif-right {
+            margin-left: 20px;
+        }
+
+        /* Audio button */
+        .audio-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #a8c8e8 0%, #7ba3c7 100%);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(100, 149, 237, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(100, 149, 237, 0.4);
+        }
+
+        .container {
+            perspective: 1500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Envelope Container */
+        .envelope-container {
+            position: relative;
+            width: 500px;
+            height: 350px;
+            cursor: pointer;
+        }
+
+        /* Envelope Body */
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #a8c8e8 0%, #7ba3c7 100%);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(100, 149, 237, 0.3);
+            transition: all 0.8s ease;
+            overflow: hidden;
+        }
+
+        .envelope-container:hover .envelope {
+            box-shadow: 0 15px 35px rgba(100, 149, 237, 0.4);
+        }
+
+        /* Envelope Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #b8d4e8 0%, #9fc5e0 100%);
+            transform-origin: top;
+            transition: transform 0.8s ease;
+            z-index: 3;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+        }
+
+        /* Envelope Left Side */
+        .envelope-left {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #7ba3c7 0%, #6495ed 100%);
+            transform-origin: right;
+            transition: transform 0.8s ease;
+            z-index: 2;
+        }
+
+        /* Envelope Right Side */
+        .envelope-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #6495ed 0%, #7ba3c7 100%);
+            transform-origin: left;
+            transition: transform 0.8s ease;
+            z-index: 2;
+        }
+
+        /* Envelope Bottom */
+        .envelope-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #7ba3c7 0%, #6495ed 100%);
+            z-index: 1;
+        }
+
+        /* Click to Open Text */
+        .click-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #4a6fa5;
+            z-index: 4;
+            text-align: center;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Heart decoration on envelope */
+        .envelope-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.3);
+            z-index: 4;
+            pointer-events: none;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* The Letter Paper */
+        .letter {
+            position: absolute;
+            background: #f0f8ff;
+            width: 90%;
+            height: 85%;
+            top: 7.5%;
+            left: 5%;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            transform: translateY(100px) scale(0.8);
+            opacity: 0;
+            transition: all 1s ease;
+            z-index: 0;
+            overflow-y: auto;
+        }
+
+        /* Letter Content Centering */
+        .letter-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100%;
+            text-align: center;
+        }
+
+        /* Letter Unfolding Animation */
+        .letter-inner {
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.8s ease 0.5s;
+        }
+
+        /* Opened State */
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-container.open .envelope-left {
+            transform: perspective(1000px) rotateY(-100deg);
+        }
+
+        .envelope-container.open .envelope-right {
+            transform: perspective(1000px) rotateY(100deg);
+        }
+
+        .envelope-container.open .letter {
+            transform: translateY(-30px) scale(1);
+            opacity: 1;
+            z-index: 5;
+        }
+
+        .envelope-container.open .letter-inner {
+            transform: scaleY(1);
+        }
+
+        .envelope-container.open .click-text {
+            opacity: 0;
+        }
+
+        .envelope-container.open .envelope-heart {
+            opacity: 0;
+        }
+
+        /* Text Styling */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #4a6fa5;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+            text-align: center;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #6495ed;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .instruction {
+            position: fixed;
+            bottom: 20px;
+            color: #666;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Floating hearts decoration */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #b8d4e8;
+            animation: floatUp 8s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-20px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .envelope-container {
+                width: 350px;
+                height: 280px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            p {
+                font-size: 0.9rem;
+            }
+            
+            .letter {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="cool song.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+    <!-- Music Control Button -->
+    <button class="audio-btn" id="audioBtn" onclick="toggleMusic(event)">🎵</button>
+
+    <!-- Left Side GIF -->
+    <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExaW5wZHRpanZpOXV0ZHBodGk2OGUzNWY0YXVvMDc1bDgwc2dnaTJybyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Ie4CIIvQS0bk3zwZlM/giphy.gif" 
+         alt="Left GIF" 
+         class="side-gif gif-left">
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <div class="envelope-container" id="envelopeContainer" onclick="openLetter()">
+            <!-- Envelope Parts -->
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-left"></div>
+                <div class="envelope-right"></div>
+                <div class="envelope-bottom"></div>
+            </div>
+            
+            <!-- Click Text and Heart -->
+            <div class="click-text">Click to Open</div>
+            <div class="envelope-heart">❤</div>
+            
+            <!-- The Letter -->
+            <div class="letter">
+                <div class="letter-content">
+                    <div class="letter-inner">
+                        <h1>My Dearest Aliah May,</h1>
+                        
+                        <p id="typewriter-text">
+It's only been 1 month since were together, and making a letter is the only thing I could think of since I couldnt give you anything on Valentine's Day ;-;. All I want to say is… Thank you for joining me in my life for the past 1 month and 17 days. From that duration of time, being with you is one of the best decisions I have made in my life.
+ 
+I have never expected to fall in love with my bestfriend/past rival/past enemy lol. But I thank God for making me reunite with you again, but now as your beloved boyfriend. Texting you every day has become my comfort, in the time when I was about to present, I was overly nervous, overthinking “what if I mess up again,” but you pulled me away from those thoughts when you hugged me, which made me so much calmer and helped me to complete that Entrep Defense.
+ 
+I'm also sorry about today. I planned for us to go to church later, but instead, I overslept. I have a good feeling that you're disappointed in me for that. So all I wanted to say is… I’m Sorry for being a Boyfriend who couldnt keep his plans, Im Sorry for being a Shitty Boyfriend, and Im Sorry for disappointing you. But I'm hoping this letter will make up for what I have done. But always remember, you will always be precious to me, and I know we will continue to make more endless memories together. I will continue to love you and cherish what God has given me. Thank You Truly Aliah May.
+                        </p>
+
+                        <div class="signature">
+                            Sincerely,<br>
+                            Your Beloved Boyfriend, Ziegfrid
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side GIF -->
+        <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGZmbjl3eGNnY2RxbDF3N3J6cjhkcmlybWtod3QzYmNhcW5ybGY1biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" 
+             alt="Right GIF" 
+             class="side-gif gif-right">
+
+    <p class="instruction">Click envelope to open. 🎵 Click button to control music.</p>
+
+    <script>
+        const envelopeContainer = document.getElementById('envelopeContainer');
+        const textElement = document.getElementById('typewriter-text');
+        const bgMusic = document.getElementById('bgMusic');
+        const audioBtn = document.getElementById('audioBtn');
+        let isOpened = false;
+        let isMusicPlaying = false;
+
+        function openLetter() {
+            if (!isOpened) {
+                envelopeContainer.classList.add('open');
+                isOpened = true;
+                
+                // Start music when envelope opens
+                playMusic();
+                
+                startTypewriter();
+            }
+        }
+
+        function playMusic() {
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                audioBtn.textContent = '⏸';
+                audioBtn.style.background = 'linear-gradient(135deg, #6495ed 0%, #4a6fa5 100%)';
+            }).catch(e => {
+                console.log('Audio play failed. Make sure the audio file exists.');
+            });
+        }
+
+        function startTypewriter() {
+            // Get the current text from the HTML
+            const originalText = textElement.innerText;
+            textElement.innerText = ""; // Clear text to animate
+            
+            let i = 0;
+            const speed = 50; // Typing speed in milliseconds
+
+            function type() {
+                if (i < originalText.length) {
+                    textElement.innerHTML += originalText.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Music Toggle Function
+        function toggleMusic(e) {
+            // Stop envelope from opening when clicking music button
+            if (e) {
+                e.stopPropagation();
+            }
+            
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                audioBtn.textContent = '🎵';
+                audioBtn.style.background = 'linear-gradient(135deg, #a8c8e8 0%, #7ba3c7 100%)';
+            } else {
+                bgMusic.play().catch(e => {
+                    console.log('Audio play failed. Make sure the audio file exists.');
+                });
+                audioBtn.textContent = '⏸';
+                audioBtn.style.background = 'linear-gradient(135deg, #6495ed 0%, #4a6fa5 100%)';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartSymbols = ['❤', '💙', '🩵', '💎'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+                heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        createHearts();
+    </script>
+
+</body>
+</html>
